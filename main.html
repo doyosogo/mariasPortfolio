@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barista • Portfolio</title>
+  <meta name="description" content="A clean, modern one‑page barista portfolio with intro, photo grid gallery, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0f12;           /* Dark background for modern look */
+      --panel:#121318;        /* Card background */
+      --text:#eef1f6;         /* Primary text */
+      --muted:#b6bdca;        /* Secondary text */
+      --brand:#c79a55;        /* Coffee-gold accent */
+      --brand-2:#7a4b2e;      /* Espresso accent */
+      --ring: rgba(199,154,85,.45);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 800px at 90% -20%, rgba(199,154,85,.06), transparent 60%),
+                          radial-gradient(1000px 700px at -10% 120%, rgba(122,75,46,.08), transparent 60%),
+                          var(--bg);
+      line-height:1.6; scroll-behavior:smooth;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{opacity:.9; text-decoration:underline}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: saturate(160%) blur(8px);
+      background:linear-gradient(to bottom, rgba(14,15,18,.85), rgba(14,15,18,.55));
+      border-bottom:1px solid rgba(199,154,85,.15);
+    }
+    .nav{max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 18px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand .bean{width:26px; height:26px; border-radius:999px; background:radial-gradient(circle at 35% 35%, #d9b27b, #8b5a35 65%);
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.35); position:relative}
+    .brand .bean:after{content:""; position:absolute; left:50%; top:3px; bottom:3px; width:2px; background:rgba(0,0,0,.45); transform:translateX(-50%) rotate(6deg)}
+    .nav a.link{padding:8px 12px; border-radius:10px}
+    .nav a.link:hover{background:rgba(255,255,255,.06); text-decoration:none}
+
+    /* Sections */
+    section{max-width:1100px; margin:0 auto; padding:64px 18px}
+    .kicker{font-size:.85rem; letter-spacing:.2em; color:var(--muted); text-transform:uppercase}
+    h1{font-size:clamp(2rem, 1.2rem + 3.5vw, 3.5rem); line-height:1.1; margin:.2em 0 .4em}
+    h2{font-size:clamp(1.4rem, 1rem + 2vw, 2.2rem); margin:0 0 .6em}
+    p.lead{font-size:1.05rem; color:var(--muted); max-width:60ch}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:32px; align-items:center}
+    .hero .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)
+    }
+    .hero .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid transparent; cursor:pointer; transition:.15s ease; font-weight:600}
+    .btn.brand{background:linear-gradient(180deg, rgba(199,154,85,.2), rgba(199,154,85,.12)); border-color:var(--ring)}
+    .btn.ghost{border-color:rgba(255,255,255,.16); background:transparent}
+    .btn:hover{transform:translateY(-1px)}
+
+    .portrait{
+      border-radius:22px; overflow:hidden; aspect-ratio: 4/5; display:block; border:1px solid rgba(255,255,255,.09);
+      background:#0c0d10; box-shadow:var(--shadow)
+    }
+    .portrait img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.02)}
+
+    /* Gallery */
+    .gallery{display:grid; gap:14px; grid-template-columns:repeat(2, 1fr)}
+    @media (min-width:700px){.gallery{grid-template-columns:repeat(3, 1fr)}}
+    @media (min-width:1000px){.gallery{grid-template-columns:repeat(4, 1fr)}}
+    .tile{position:relative; overflow:hidden; border-radius:16px; border:1px solid rgba(255,255,255,.08); background:var(--panel)}
+    .tile>img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; transition: transform .3s ease;}
+    .tile:hover>img{transform: scale(1.04)}
+
+    .tile .badge{position:absolute; left:10px; top:10px; background:rgba(14,15,18,.6); color:#fff; font-size:.75rem; padding:6px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.12)}
+
+    .gallery-hint{color:var(--muted); font-size:.95rem; margin-top:12px}
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.75); backdrop-filter: blur(4px); z-index:100}
+    .lightbox.open{display:grid}
+    .lightbox .frame{max-width:min(95vw,1200px); max-height:85vh; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#000}
+    .lightbox img{display:block; width:100%; height:100%; object-fit:contain}
+    .lightbox .close{position:absolute; top:20px; right:20px}
+
+    /* About / Contact */
+    .about .grid{display:grid; gap:24px; grid-template-columns:1fr}
+    @media (min-width:860px){.about .grid{grid-template-columns:1.2fr .8fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+
+    .contact .list{display:grid; gap:14px}
+    .contact .item{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--panel); border:1px solid rgba(255,255,255,.08); padding:14px 16px; border-radius:14px}
+    .tag{font-size:.85rem; color:var(--muted)}
+
+    footer{max-width:1100px; margin:0 auto; padding:40px 18px 80px; color:var(--muted)}
+    .tiny{font-size:.9rem}
+
+    /* QR helper panel (optional) */
+    details.qr{margin-top:12px}
+    details.qr summary{cursor:pointer; color:var(--muted)}
+    .qr-wrap{display:flex; align-items:center; gap:16px; padding-top:10px}
+    #qrcode{padding:10px; border-radius:12px; background:#fff}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary">
+      <div class="brand"><span class="bean" aria-hidden="true"></span> <span>Barista Portfolio</span></div>
+      <div>
+        <a class="link" href="#work">Work</a>
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section class="hero" id="home">
+    <div class="card">
+      <div class="kicker">Barista • Latte Art • Specialty Coffee</div>
+      <h1>Hi, I’m <span style="color:var(--brand)">Maria</span>.</h1>
+      <p class="lead">I’m Maria, a passionate barista with hands-on experience in high-volume cafés, where consistency and speed are key. From dialing in grinders to pouring latte art, I love crafting coffee that not only tastes great but also makes people feel welcome. This site is a glimpse of my work behind the machine and my journey in specialty coffee.</p>
+      <div class="actions">
+        <a class="btn brand" href="#work" aria-label="View my work">☕ View my work</a>
+        <a class="btn ghost" href="#contact" aria-label="Contact me">✉️ Contact</a>
+      </div>
+
+     <!-- Optional: built-in QR generator for your CV -->
+    <!--  <details class="qr">
+        <summary>Need a QR for your CV? (click to generate)</summary>
+        <div class="qr-wrap">
+          <div id="qrcode" aria-label="QR code" title="QR code to your site"></div>
+          <div>
+            <div class="tag">Set your site link below, then right‑click the QR to save it for your CV.</div>
+            <label for="siteUrl" class="tag">Your site URL</label>
+            <input id="siteUrl" type="url" placeholder="https://your-domain.com" style="width: min(420px, 80vw); padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:#0c0d10; color:var(--text)" />
+            <button class="btn brand" id="makeQR" style="margin-left:8px">Generate QR</button>
+          </div>
+        </div>
+      </details>
+    -->
+    </div>
+
+    <figure class="portrait" aria-label="Portrait">
+      <!-- Replace the src with your own portrait photo -->
+      <img src="img/maria01.jpg" alt="Barista portrait"/>
+    </figure>
+  </section>
+
+  <!-- Gallery / Work -->
+  <section id="work">
+    <div class="kicker">Selected work</div>
+    <h2>Photo Gallery</h2>
+    <p class="lead">A grid, like Instagram. Click any photo to view it larger. Replace the image URLs with your own coffee shots.</p>
+
+    <div class="gallery" id="gallery">
+      <!-- Each tile: replace src & data-large with your images. Tip: keep them square-ish for a tidy look. -->
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1522992319-0365e5f11656?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Latte art</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1522992319-0365e5f11656?q=80&w=600&auto=format&fit=crop" alt="Rosetta latte art"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Espresso</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=600&auto=format&fit=crop" alt="Espresso shot"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1503481766315-7a586b20f66f?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Pour-over</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503481766315-7a586b20f66f?q=80&w=600&auto=format&fit=crop" alt="Pour-over brew"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Cappuccino</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=600&auto=format&fit=crop" alt="Cappuccino"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1494314671902-399b18174975?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Latte art</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1494314671902-399b18174975?q=80&w=600&auto=format&fit=crop" alt="Latte art tulip"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Filter</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop" alt="Filter coffee"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Bar</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?q=80&w=600&auto=format&fit=crop" alt="Coffee bar"/>
+      </a>
+      <a class="tile" href="#" data-large="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?q=80&w=1600&auto=format&fit=crop">
+        <span class="badge">Beans</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=600&auto=format&fit=crop" alt="Coffee beans"/>
+      </a>
+    </div>
+    <div class="gallery-hint">Tip: to add more photos, duplicate a <code>&lt;a class="tile" ...&gt;...</code> block and update the URLs + alt text.</div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="kicker">About</div>
+    <h2>A bit more about me</h2>
+    <div class="grid">
+      <div class="card">
+        <p>Coffee for me is as much about people as it is about flavour. I love the rhythm of busy café shifts—dialing in, pouring latte art, and keeping the flow smooth—but what I enjoy most is connecting with customers. I’ve been told my energy and charisma make people feel comfortable, whether it’s a quick chat while serving or remembering a regular’s favourite order. I take pride in creating a warm atmosphere, staying calm under pressure, and making every cup feel personal.</p>
+        <ul>
+          <li>Espresso: dial‑in, puck prep, shot evaluation</li>
+          <li>Milk: microfoam, latte art (rosettas, tulips, swans)</li>
+          <li>Brew methods: V60, AeroPress, batch brew</li>
+          <li>Ops: opening/closing, cleaning, food safety</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><strong>Equipment touched</strong></p>
+        <!-- <p class="tag">(Edit these to match your experience)</p> -->
+        <ul>
+          <li>Espresso machines: La Marzocco Linea PB, Slayer, Sanremo</li>
+          <li>Grinders: Mazzer, Mythos, EK43</li>
+          <li>Scales: Acaia; kettles: Fellow Stagg EKG</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="kicker">Contact</div>
+    <h2>Let’s talk</h2>
+    <p class="lead">Available for café trials and shifts. Reach out via email or you can call or text me through my phone number.</p>
+    <div class="list">
+      <div class="item"><span>Email</span> <a href="mailto:outonointeriores@gmail.com">outonointeriores@gmail.com</a></div>
+      <div class="item"><span>Phone</span> <a href="tel:+61483165303">+61 483 165 303</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="tiny">© <span id="year"></span> Maria E. Elcain — Crafted with good coffee ☕</div>
+  </footer>
+
+  <!-- Lightweight QR code generator (for the optional QR above) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" integrity="sha256-3k9K2p3bTgHq4QH9sVW+K6Vv3J0X2xw6i3Gk6r5s6Rk=" crossorigin="anonymous"></script>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightbox behavior
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = '<button class="btn ghost close">✕ Close</button><div class="frame"><img alt="Expanded coffee photo"/></div>';
+    document.body.appendChild(lightbox);
+
+    const bigImg = lightbox.querySelector('img');
+    const closeBtn = lightbox.querySelector('.close');
+    closeBtn.addEventListener('click',()=>lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+
+    document.getElementById('gallery').addEventListener('click', (e)=>{
+      const link = e.target.closest('a.tile');
+      if(!link) return;
+      e.preventDefault();
+      const large = link.getAttribute('data-large') || link.querySelector('img').src;
+      bigImg.src = large;
+      lightbox.classList.add('open');
+    });
+
+    // QR builder (optional)
+    const qrelem = document.getElementById('qrcode');
+    const siteInput = document.getElementById('siteUrl');
+    const makeBtn = document.getElementById('makeQR');
+    function makeQR(){
+      const url = (siteInput.value || '').trim();
+      if(!url){ alert('Enter your website URL first.'); return; }
+      qrelem.innerHTML = '';
+      QRCode.toCanvas(url, { width: 180, margin: 1 }, (err, canvas)=>{
+        if(err){ alert('QR error: '+err.message); return; }
+        qrelem.appendChild(canvas);
+      });
+    }
+    makeBtn.addEventListener('click', makeQR);
+  </script>
+</body>
+</html>
